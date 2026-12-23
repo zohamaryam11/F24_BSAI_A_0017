@@ -1,20 +1,36 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1 class="h3 mb-3">All Tickets</h1>
-<div class="list-group">
+<div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">All Tickets</h1>
+        <p class="text-secondary mb-0">Problems reported across campus, newest first.</p>
+    </div>
+    <span class="badge rounded-pill badge-category fs-6">Total: {{ tickets|length }}</span>
+</div>
+<div class="row g-4">
     {% for ticket in tickets %}
-    <div class="list-group-item">
-        <a class="h5" href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a>
-        <div class="text-muted small">
-            Priority: {{ ticket.get_priority_display }} |
-            Category: {{ ticket.category.name }} |
-            Reporter: {{ ticket.reporter.username }} |
-            Created: {{ ticket.created_at|date:"j M Y" }}
+    <div class="col-md-6 col-lg-4">
+        <div class="panel ticket-card priority-{{ ticket.priority }} h-100 p-4 d-flex flex-column">
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge rounded-pill badge-{{ ticket.priority }}">{{ ticket.get_priority_display }} priority</span>
+                <span class="badge rounded-pill badge-category">{{ ticket.category.name }}</span>
+            </div>
+            <a class="h5 fw-bold text-decoration-none text-dark mb-3 text-break" href="{{ ticket.get_absolute_url }}">{{ ticket.title }}</a>
+            <div class="d-flex align-items-center gap-2 mt-auto small text-secondary">
+                <span class="avatar">{{ ticket.reporter.username|first|upper }}</span>
+                <span>{{ ticket.reporter.username }}</span>
+                <span class="ms-auto">{{ ticket.created_at|date:"j M Y" }}</span>
+            </div>
         </div>
     </div>
     {% empty %}
-    <div class="alert alert-info">No tickets yet.</div>
+    <div class="col-12">
+        <div class="panel text-center p-5">
+            <div class="display-4">🎉</div>
+            <p class="h5 mt-2 mb-0">No tickets yet.</p>
+        </div>
+    </div>
     {% endfor %}
 </div>
 {% endblock %}
