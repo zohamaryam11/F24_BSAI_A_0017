@@ -20,4 +20,7 @@
     </div>
 </div>
 <a class="btn btn-secondary mt-3" href="{% url 'ticket_list' %}">Back to list</a>
+{% if user == ticket.reporter %}
+<a class="btn btn-warning mt-3" href="{% url 'ticket_edit' ticket.pk %}">Edit</a>
+{% endif %}
 {% endblock %}
